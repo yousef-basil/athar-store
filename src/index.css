@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --font-sans-dynamic: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html[lang="ar"], body.font-sans-ar {
+  --font-sans-dynamic: 'Alexandria', system-ui, -apple-system, sans-serif;
+}
+
+@theme {
+  --font-sans: var(--font-sans-dynamic);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  
+  --color-brand-cream: #FAF9F5;
+  --color-brand-obsidian: #121212;
+  --color-brand-charcoal: #1C1C1E;
+  --color-brand-clay: #967451;
+  --color-brand-sand: #EFECE6;
+  --color-brand-gold: #C5A880;
+  --color-brand-muted: #7E7E85;
+  --color-brand-border: #E5E2DA;
+}
+
+/* Custom Base Layer & Styles */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-obsidian);
+  min-height: 100vh;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: 
+    radial-gradient(circle at top right, rgba(197, 168, 128, 0.04) 0%, transparent 60%),
+    radial-gradient(circle at bottom left, rgba(150, 116, 81, 0.04) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Smooth Interactive Elements */
+a, button, input, select, textarea {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Scrollbar for Handcrafted Feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-gold);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-clay);
+}
+
+/* Premium Visual Elements */
+.tactile-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-brand-border);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tactile-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-brand-gold);
+  box-shadow: 0 20px 40px rgba(197, 168, 128, 0.08);
+}
+
+.editorial-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Custom Input Fields (Bespoke Editorial Feel) */
+.editorial-input {
+  border-bottom: 1px solid var(--color-brand-border);
+  background: transparent;
+  padding: 0.75rem 0.25rem;
+  font-size: 0.875rem;
+  outline: none;
+  width: 100%;
+}
+.editorial-input:focus {
+  border-color: var(--color-brand-gold);
+}
+
+/* Organic tactile noise overlay for realistic texture */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  content: "";
+  opacity: 0.015;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Transitions */
+.page-transition {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cart Drawer Slide Animations */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeInSimple 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInSimple {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
